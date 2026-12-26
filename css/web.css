@@ -1,0 +1,201 @@
+/*
+============================================================================
+PROJECTE: enunciat (Step Quiz, vanilla JS)
+FITXER: css/web.css
+ROL: El que és només d'Entén l'enunciat: el text que es toca, les opcions i els
+     dibuixos.
+DEPENDÈNCIES: css/tokens.css i css/base.css (es carreguen abans).
+============================================================================
+*/
+.c-blau {
+    --clar: var(--blau-clar);
+    --fosc: var(--blau-fosc);
+}
+.c-taronja {
+    --clar: var(--taronja-clar);
+    --fosc: var(--taronja-fosc);
+}
+.c-buit {
+    --clar: transparent;
+    --fosc: var(--gris);
+}
+
+/* ── Portada ───────────────────────────────────────────────────────────── */
+.targes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+.targa {
+    min-height: 84px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid var(--vora);
+    border-radius: var(--radi);
+    background: var(--panell);
+    text-align: left;
+    line-height: 1.25;
+    cursor: pointer;
+}
+.targa small {
+    color: var(--text-suau);
+}
+
+/* ── El text ───────────────────────────────────────────────────────────── */
+.quin {
+    margin: 0 0 8px;
+    font-size: 0.86em;
+    color: var(--text-suau);
+}
+.enunciat {
+    font-size: 1.12em;
+    line-height: 1.75;
+}
+.frase,
+.dada {
+    cursor: pointer;
+    border-radius: 6px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+.frase {
+    padding: 3px 2px;
+    border-bottom: 2px dotted var(--vora);
+}
+.frase.be {
+    background: var(--be-fons);
+    color: var(--be);
+    border-bottom-color: transparent;
+}
+.frase.mal {
+    background: var(--error-fons);
+    color: var(--error);
+    border-bottom-color: transparent;
+}
+.dada {
+    display: inline-block;
+    padding: 0 8px;
+    border: 2px solid var(--vora);
+    font-weight: 600;
+    line-height: 1.55;
+}
+.dada[aria-pressed='true'] {
+    border-color: var(--primari);
+    background: var(--primari-clar);
+    color: var(--primari-fosc);
+}
+.demana {
+    text-decoration: underline;
+    text-decoration-color: var(--be);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+}
+.pregunta {
+    margin: 4px 0 8px;
+    font-weight: 600;
+}
+
+/* ── Opcions ───────────────────────────────────────────────────────────── */
+.opcions {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 12px;
+}
+.opcio {
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 2px solid var(--vora);
+    border-radius: var(--radi);
+    background: var(--panell);
+    font-weight: 600;
+    cursor: pointer;
+}
+.boto.opcio {
+    margin-bottom: 8px;
+    color: var(--text);
+}
+.boto.opcio[aria-pressed='true'] {
+    border-color: var(--primari);
+}
+.opcio.be {
+    border-color: var(--be);
+    background: var(--be-fons);
+    color: var(--be);
+}
+.opcio.mal {
+    border-color: var(--error);
+    border-style: dashed;
+}
+.triat {
+    max-width: 300px;
+    margin: 0 auto 10px;
+}
+.operacio {
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--be);
+}
+.operacio:empty {
+    display: none;
+}
+
+/* ── Dibuixos ──────────────────────────────────────────────────────────── */
+.esquema {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    margin: 0 auto;
+    font-size: 14.5px;
+    font-weight: 400;
+    fill: var(--text);
+}
+.esquema .fort {
+    font-weight: 700;
+    font-size: 16px;
+}
+.esquema .dins {
+    font-size: 13px;
+    font-weight: 600;
+}
+.tros {
+    fill: var(--clar);
+    stroke: var(--fosc);
+    stroke-width: 1.5;
+}
+.tros.c-buit {
+    stroke-dasharray: 5 4;
+}
+.clau,
+.salt {
+    fill: none;
+    stroke: var(--text-suau);
+    stroke-width: 1.5;
+}
+.salt {
+    stroke: var(--taronja);
+    stroke-width: 3;
+}
+.punta {
+    fill: var(--taronja);
+}
+.eix {
+    stroke: var(--gris);
+    stroke-width: 1.5;
+}
+.via {
+    stroke: var(--gris);
+    stroke-width: 4;
+}
+.punt {
+    fill: var(--blau);
+}
+.punt.buit {
+    fill: var(--panell);
+    stroke: var(--blau);
+    stroke-width: 2.5;
+    stroke-dasharray: 4 3;
+}
